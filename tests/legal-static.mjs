@@ -21,3 +21,15 @@ test('executing homepage language script changes German legal hrefs and persists
  const window={location,history:{replaceState(_a,_b,url){currentUrl=url.href;}},ONECLICK_CONFIG:{}};
  runInNewContext(read('marketing.js'),{window,document,navigator:{language:'de-DE'},URL});assert.equal(document.documentElement.lang,'de');assert.equal(anchor.href,'privacy-de.html');assert.equal(new URL(currentUrl).searchParams.get('lang'),'de');en.handlers.click();assert.equal(document.documentElement.lang,'en');assert.equal(anchor.href,'privacy.html');assert.equal(new URL(currentUrl).searchParams.get('lang'),'en');
 });
+
+test('both policies distinguish verified German Hetzner bot/database infrastructure from static GitHub Pages and Formspree',()=>{
+  const en=read('privacy.html'),de=read('privacy-de.html');
+  assert.match(en,/Hetzner infrastructure in Germany/);
+  assert.match(de,/Hetzner-Infrastruktur in Deutschland/);
+  for(const policy of [en,de]){
+    assert.match(policy,/https:\/\/www\.hetzner\.com\/legal\/privacy-policy/);
+    assert.match(policy,/GitHub Pages/);assert.match(policy,/Formspree, Inc\./);
+    assert.doesNotMatch(policy,/Railway/);
+  }
+  assert.match(read('README.md'),/kamilunavo\.com\/oneclick-translator\/privacy/);
+});
