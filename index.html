@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Translate Discord messages privately with one click. Every member chooses their own language. Free to start.">
-  <meta name="theme-color" content="#070b1b">
+  <meta name="theme-color" content="#24207a">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneClick Translator by Kamilunavo">
@@ -19,17 +19,15 @@
   <script src="marketing.js" defer></script>
 </head>
 <body>
-  <div class="background-orb orb-one"></div>
-  <div class="background-orb orb-two"></div>
 
   <header class="site-header">
-    <nav class="wrap nav">
+    <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="OneClick Translator home">
         <img src="assets/app-icon.png" alt="" width="42" height="42">
         <span>OneClick <strong>Translator</strong></span>
       </a>
 
-      <div class="nav-links">
+      <div class="nav-links" id="main-menu">
         <a href="#features" data-en="Features" data-de="Funktionen">Features</a>
         <a href="#how-it-works" data-en="How it works" data-de="So funktioniert es">How it works</a>
         <a href="#plans" data-en="Plans" data-de="Tarife">Plans</a>
@@ -41,15 +39,17 @@
           <button type="button" data-language="en" class="active">EN</button>
           <button type="button" data-language="de">DE</button>
         </div>
-        <a class="button button-small button-primary install-link" href="#">
+        <a class="button button-small button-primary install-link" href="https://discord.com/oauth2/authorize?client_id=1530905759053905990">
           <span data-en="Add to Discord" data-de="Zu Discord hinzufügen">Add to Discord</span>
         </a>
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true">☰</span></button>
       </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero wrap">
+  <main id="main">
+    <section class="hero-wrap">
+    <div class="hero wrap">
       <div class="hero-copy reveal">
         <div class="eyebrow">
           <span class="status-dot"></span>
@@ -57,51 +57,80 @@
         </div>
 
         <h1>
-          <span data-en="Understand every message." data-de="Verstehe jede Nachricht.">Understand every message.</span>
-          <span class="gradient-text" data-en="With one click." data-de="Mit einem Klick.">With one click.</span>
+          <span data-en="One community." data-de="Eine Community.">One community.</span>
+          <span class="gradient-text" data-en="Many languages." data-de="Viele Sprachen.">Many languages.</span>
         </h1>
 
-        <p class="hero-text" data-en="Every member chooses their own language. Click Translate below a Discord message and receive the result privately—without copy-paste and without flooding the channel." data-de="Jedes Mitglied wählt seine eigene Sprache. Unter einer Discord-Nachricht auf Translate klicken und die Übersetzung privat erhalten – ohne Kopieren und ohne den Kanal mit Übersetzungen zu überfluten.">
-          Every member chooses their own language. Click Translate below a Discord message and receive the result privately—without copy-paste and without flooding the channel.
+        <p class="hero-text" data-en="Translate Discord messages with one click. Only visible to you." data-de="Übersetze Discord-Nachrichten mit einem Klick. Nur für dich sichtbar.">
+          Translate Discord messages with one click. Only visible to you.
         </p>
 
         <div class="hero-actions">
-          <a class="button button-primary button-large install-link" href="#">
-            <span>＋</span>
-            <span data-en="Add OneClick Translator" data-de="OneClick Translator hinzufügen">Add OneClick Translator</span>
+          <a class="button button-primary button-large install-link" href="https://discord.com/oauth2/authorize?client_id=1530905759053905990">
+            <span aria-hidden="true">↗</span>
+            <span data-en="Add to Discord" data-de="Zu Discord hinzufügen">Add to Discord</span>
           </a>
-          <a class="button button-secondary button-large directory-link" href="#">
+          <a class="button button-secondary button-large directory-link" href="https://discord.com/application-directory/1530905759053905990">
             <span data-en="View in App Directory" data-de="Im App-Verzeichnis ansehen">View in App Directory</span>
           </a>
         </div>
 
         <div class="trust-line">
           <span>✓ <span data-en="Private results" data-de="Private Ergebnisse">Private results</span></span>
-          <span>✓ <span data-en="Setup in under a minute" data-de="In unter einer Minute eingerichtet">Setup in under a minute</span></span>
+          <span>✓ <span data-en="Personal target language" data-de="Persönliche Zielsprache">Personal target language</span></span>
           <span>✓ <span data-en="No public translation spam" data-de="Keine Übersetzungsflut">No public translation spam</span></span>
         </div>
       </div>
 
       <div class="hero-visual reveal">
-        <div class="icon-stage">
-          <div class="icon-glow"></div>
-          <img src="assets/app-icon.png" alt="OneClick Translator app icon">
+        <div class="speech-art" aria-hidden="true">
+          <span class="speech speech-jp">あ</span>
+          <span class="speech speech-cn">文</span>
+          <span class="speech speech-es">ñ</span>
+          <span class="speech speech-ar">ض</span>
         </div>
-
         <div class="translation-card">
+          <div class="sample-label" data-en="Example conversation" data-de="Beispielgespräch">Example conversation</div>
           <div class="message-author">
-            <span class="avatar">P</span>
+            <span class="avatar" aria-hidden="true">M</span>
             <div>
-              <strong>Piotr</strong>
-              <small data-en="Today at 20:42" data-de="Heute um 20:42">Today at 20:42</small>
+              <strong>Maya</strong>
+              <small data-en="Today at 14:27" data-de="Heute um 14:27">Today at 14:27</small>
             </div>
           </div>
-          <p>Willkommen auf unserem internationalen Server! 👋</p>
-          <button type="button" class="fake-translate-button">🌍 Translate</button>
-          <div class="private-result">
+          <p class="sample-message" lang="pl">Cześć wszystkim!</p>
+          <button type="button" class="fake-translate-button" aria-controls="sample-result" aria-expanded="true">🌐 Translate <span aria-hidden="true">↗</span></button>
+          <div class="private-result" id="sample-result">
             <small data-en="Only visible to you" data-de="Nur für dich sichtbar">Only visible to you</small>
-            <strong>Welcome to our international server! 👋</strong>
+            <strong data-en="Hello everyone!" data-de="Hallo zusammen!">Hello everyone!</strong>
           </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <section id="how-it-works" class="section section-soft setup-section">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Three simple steps after installation" data-de="Drei einfache Schritte nach der Installation">Three simple steps after installation</span>
+          <h2><span data-en="Your language." data-de="Deine Sprache.">Your language.</span> <em data-en="Your Discord." data-de="Dein Discord.">Your Discord.</em></h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-title"><span class="step-number">1</span><h3 data-en="Enable a channel" data-de="Kanal aktivieren">Enable a channel</h3></div>
+            <p data-en="Server administrators choose where the bot offers translations." data-de="Server-Admins bestimmen, in welchen Kanälen der Bot Übersetzungen anbietet.">Server administrators choose where the bot offers translations.</p>
+            <code>/setup add</code>
+          </article>
+          <article class="step reveal">
+            <div class="step-title"><span class="step-number">2</span><h3 data-en="Choose your language" data-de="Sprache wählen">Choose your language</h3></div>
+            <p data-en="Set your personal target language once for the server." data-de="Lege deine bevorzugte Übersetzungssprache für diesen Server fest.">Set your personal target language once for the server.</p>
+            <code>/language</code>
+          </article>
+          <article class="step reveal">
+            <div class="step-title"><span class="step-number">3</span><h3 data-en="Translate privately" data-de="Privat übersetzen">Translate privately</h3></div>
+            <p data-en="Translate messages with one click: only visible to you." data-de="Übersetze Nachrichten mit einem Klick: nur für dich sichtbar.">Translate messages with one click: only visible to you.</p>
+            <code>🌐 Translate</code>
+          </article>
         </div>
       </div>
     </section>
@@ -158,37 +187,6 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="section section-soft">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <span class="eyebrow" data-en="Three simple steps" data-de="Drei einfache Schritte">Three simple steps</span>
-          <h2 data-en="Ready in less than a minute." data-de="In weniger als einer Minute bereit.">Ready in less than a minute.</h2>
-        </div>
-
-        <div class="steps">
-          <article class="step reveal">
-            <span class="step-number">1</span>
-            <h3 data-en="Add the app" data-de="App hinzufügen">Add the app</h3>
-            <p data-en="Install OneClick Translator from Discord and grant the requested permissions." data-de="OneClick Translator über Discord installieren und die angeforderten Berechtigungen erteilen.">Install OneClick Translator from Discord and grant the requested permissions.</p>
-          </article>
-          <article class="step reveal">
-            <span class="step-number">2</span>
-            <h3 data-en="Enable a channel" data-de="Kanal aktivieren">Enable a channel</h3>
-            <p data-en="Run /setup add and select where translation buttons should appear." data-de="/setup add ausführen und auswählen, wo Übersetzungsbuttons erscheinen sollen.">Run /setup add and select where translation buttons should appear.</p>
-          </article>
-          <article class="step reveal">
-            <span class="step-number">3</span>
-            <h3 data-en="Choose and translate" data-de="Sprache wählen und übersetzen">Choose and translate</h3>
-            <p data-en="Members use /language once and then translate messages privately with one click." data-de="Mitglieder nutzen einmal /language und übersetzen danach Nachrichten privat mit einem Klick.">Members use /language once and then translate messages privately with one click.</p>
-          </article>
-        </div>
-
-        <div class="banner-showcase reveal">
-          <img src="assets/banner.png" alt="OneClick Translator banner">
-        </div>
-      </div>
-    </section>
-
     <section id="plans" class="section wrap">
       <div class="section-heading reveal">
         <span class="eyebrow" data-en="Simple server plans" data-de="Einfache Server-Tarife">Simple server plans</span>
@@ -207,7 +205,7 @@
             <li data-en="Automatic language detection" data-de="Automatische Spracherkennung">Automatic language detection</li>
             <li data-en="Usage overview" data-de="Verbrauchsübersicht">Usage overview</li>
           </ul>
-          <a class="button button-secondary install-link" href="#" data-en="Start free" data-de="Kostenlos starten">Start free</a>
+          <a class="button button-secondary install-link" href="https://discord.com/oauth2/authorize?client_id=1530905759053905990" data-en="Start free" data-de="Kostenlos starten">Start free</a>
         </article>
 
         <article class="price-card premium-card reveal">
@@ -226,8 +224,9 @@
             <li data-en="Everything included in Free" data-de="Alle Funktionen aus Free">Everything included in Free</li>
             <li data-en="Manage the subscription inside Discord" data-de="Abonnement direkt in Discord verwalten">Manage the subscription inside Discord</li>
           </ul>
-          <a class="button button-primary install-link" href="#" data-en="Add and view Premium" data-de="Hinzufügen und Premium ansehen">Add and view Premium</a>
-          <small class="price-note" data-en="Discord may display a localized price depending on region." data-de="Discord kann je nach Region einen lokalisierten Preis anzeigen.">Discord may display a localized price depending on region.</small>
+          <a class="button button-primary install-link" href="https://discord.com/oauth2/authorize?client_id=1530905759053905990" data-en="Add and view Premium" data-de="Hinzufügen und Premium ansehen">Add and view Premium</a>
+          <small class="price-note" data-en="Indicative monthly price in USD; the final local total, taxes and subscription terms are shown by Discord before purchase. This website has no checkout." data-de="Unverbindlicher monatlicher Preis in USD; den endgültigen lokalen Gesamtpreis, Steuern und Vertragsbedingungen zeigt Discord vor dem Kauf an. Diese Website hat keinen Checkout.">Indicative monthly price in USD; the final local total, taxes and subscription terms are shown by Discord before purchase. This website has no checkout.</small>
+<div class="premium-rights"><a href="https://support.discord.com/hc/en-us/articles/26729692307351-How-to-Cancel-your-Premium-App-Subscription" data-en="Cancel Premium on Discord – instructions" data-de="Premium bei Discord kündigen – Anleitung">Cancel Premium on Discord – instructions</a><a href="https://support.discord.com/hc/en-us/articles/360012668071-Refund-Policy" data-en="Withdrawal / refunds – Discord guidance" data-de="Widerruf / Erstattung – Discord-Hinweise">Withdrawal / refunds – Discord guidance</a></div>
         </article>
       </div>
     </section>
@@ -241,8 +240,8 @@
             Message text is sent for translation only after a member actively requests it. Results are private, and users can remove their saved language settings with /delete-my-data.
           </p>
           <div class="inline-links">
-            <a href="privacy.html" data-en="Privacy policy →" data-de="Datenschutzerklärung →">Privacy policy →</a>
-            <a href="terms.html" data-en="Terms of service →" data-de="Nutzungsbedingungen →">Terms of service →</a>
+            <a href="privacy.html" data-en-href="privacy.html" data-de-href="privacy-de.html" data-en="Privacy policy →" data-de="Datenschutzerklärung →">Privacy policy →</a>
+            <a href="terms.html" data-en-href="terms.html" data-de-href="terms-de.html" data-en="Terms of service →" data-de="Nutzungsbedingungen →">Terms of service →</a>
           </div>
         </div>
 
@@ -291,7 +290,7 @@
           <span class="eyebrow" data-en="Your community already speaks many languages." data-de="Deine Community spricht bereits viele Sprachen.">Your community already speaks many languages.</span>
           <h2 data-en="Help everyone understand each other." data-de="Hilf allen, einander zu verstehen.">Help everyone understand each other.</h2>
         </div>
-        <a class="button button-primary button-large install-link" href="#">
+        <a class="button button-primary button-large install-link" href="https://discord.com/oauth2/authorize?client_id=1530905759053905990">
           <span data-en="Add OneClick Translator free" data-de="OneClick Translator kostenlos hinzufügen">Add OneClick Translator free</span>
         </a>
       </div>
@@ -314,23 +313,27 @@
         <strong data-en="Product" data-de="Produkt">Product</strong>
         <a href="#features" data-en="Features" data-de="Funktionen">Features</a>
         <a href="#plans" data-en="Plans" data-de="Tarife">Plans</a>
-        <a href="#" class="directory-link" data-en="App Directory" data-de="App-Verzeichnis">App Directory</a>
+        <a href="https://discord.com/application-directory/1530905759053905990" class="directory-link" data-en="App Directory" data-de="App-Verzeichnis">App Directory</a>
       </div>
 
       <div>
         <strong data-en="Support" data-de="Hilfe">Support</strong>
-        <a href="contact.html" data-en="Contact" data-de="Kontakt">Contact</a>
-        <a href="#" class="support-server-link" data-en="Support server" data-de="Supportserver">Support server</a>
+        <a href="contact.html" data-en-href="contact.html" data-de-href="contact-de.html" data-en="Contact" data-de="Kontakt">Contact</a>
+        <a href="support.html" data-en-href="support.html" data-de-href="support-de.html" data-en="Support" data-de="Hilfe">Support</a>
+        <a href="https://support.discord.com/hc/en-us/articles/26729692307351-How-to-Cancel-your-Premium-App-Subscription" data-en="Cancel on Discord" data-de="Kündigen bei Discord">Cancel on Discord</a>
+        <a href="https://support.discord.com/hc/en-us/articles/360012668071-Refund-Policy" data-en="Withdrawal / refunds" data-de="Widerruf / Erstattung">Withdrawal / refunds</a>
+        <a href="https://discord.gg/WvSRe6awQM" class="support-server-link" data-en="Support server" data-de="Supportserver">Support server</a>
       </div>
 
       <div>
         <strong data-en="Legal" data-de="Rechtliches">Legal</strong>
-        <a href="privacy.html" data-en="Privacy" data-de="Datenschutz">Privacy</a>
-        <a href="terms.html" data-en="Terms" data-de="AGB">Terms</a>
-        <a href="imprint.html" data-en="Imprint" data-de="Impressum">Imprint</a>
+        <a href="privacy.html" data-en-href="privacy.html" data-de-href="privacy-de.html" data-en="Privacy" data-de="Datenschutz">Privacy</a>
+        <a href="terms.html" data-en-href="terms.html" data-de-href="terms-de.html" data-en="Terms" data-de="AGB">Terms</a>
+        <a href="imprint.html" data-en-href="imprint.html" data-de-href="imprint-de.html" data-en="Imprint" data-de="Impressum">Imprint</a>
       </div>
     </div>
 
+    <noscript><div class="wrap legal-noscript" lang="de"><strong>Rechtliche Informationen auf Deutsch:</strong> <a href="privacy-de.html">Datenschutz</a> · <a href="terms-de.html">AGB</a> · <a href="support-de.html">Hilfe</a> · <a href="contact-de.html">Kontakt</a> · <a href="imprint-de.html">Impressum</a></div></noscript>
     <div class="wrap footer-bottom">
       <span>© 2026 Kamilunavo · Piotr Kaminski</span>
       <span data-en="OneClick Translator is an independent service and is not affiliated with Discord or DeepL." data-de="OneClick Translator ist ein unabhängiger Dienst und steht nicht in Verbindung mit Discord oder DeepL.">OneClick Translator is an independent service and is not affiliated with Discord or DeepL.</span>
