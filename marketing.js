@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add("js");
   const config = window.ONECLICK_CONFIG || {};
   const placeholders = new Set([
     "PASTE_YOUR_DISCORD_INSTALL_URL_HERE",
@@ -42,13 +43,12 @@
     });
 
     document.querySelectorAll("[data-language]").forEach((button) => {
-      button.classList.toggle(
-        "active",
-        button.dataset.language === selected
-      );
+      const active = button.dataset.language === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
 
-    localStorage.setItem("oneclick-language", selected);
+    try { localStorage.setItem("oneclick-language", selected); } catch { /* private browsing */ }
   };
 
   document.querySelectorAll("[data-language]").forEach((button) => {
@@ -57,32 +57,34 @@
     });
   });
 
-  const savedLanguage = localStorage.getItem("oneclick-language");
+  let savedLanguage;
+  try { savedLanguage = localStorage.getItem("oneclick-language"); } catch { /* privacy settings */ }
   const browserLanguage = navigator.language?.toLowerCase().startsWith("de")
     ? "de"
     : "en";
   setLanguage(savedLanguage || browserLanguage);
 
-  const revealElements = document.querySelectorAll(".reveal");
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav-links");
+  const setMenu = (open) => {
+    toggle?.setAttribute("aria-expanded", String(open));
+    nav?.classList.toggle("menu-open", open);
+  };
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 
-  if (
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealElements.forEach((element) => observer.observe(element));
-  } else {
-    revealElements.forEach((element) => element.classList.add("visible"));
-  }
+  // This is a local illustration only: no text is transmitted or translated.
+  const demo = document.querySelector(".fake-translate-button");
+  const result = document.getElementById("sample-result");
+  demo?.addEventListener("click", () => {
+    if (!result) return;
+    result.hidden = !result.hidden;
+    demo.setAttribute("aria-expanded", String(!result.hidden));
+  });
 })();
