@@ -73,7 +73,7 @@ try {
     assert.ok(await page.locator('header a[href="index.html"]').count());
     assert.ok(await page.locator('footer a[href="privacy.html"]').count());
     for(const size of [320,390,768,1440]) { await page.setViewportSize({width:size,height:900}); await noOverflow(); }
-    assert.equal(await page.locator('a[href^="tel:"]').count(),path==='/imprint.html'?1:0,'Phone only in imprint');
+    assert.equal(await page.locator('a[href^="tel:"]').count(),0,'No private phone in OneClick pages');
     if(path==='/contact.html'){
       assert.equal(await page.locator('form').getAttribute('action'),'https://formspree.io/f/mgogroyd');
       assert.equal(await page.locator('form').getAttribute('method'),'POST');

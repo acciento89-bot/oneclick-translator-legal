@@ -253,3 +253,6 @@ footer { background: var(--indigo); color: #e7e4f6; }
   .foot { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Bilingual legal/access routes retain the original studio palette and layout. */
+.legal-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.legal-actions .button{font-size:.9rem;white-space:normal;text-align:center}.doc-language{margin-left:4px;padding:4px 8px;border:1px solid currentColor;border-radius:6px;white-space:nowrap}.premium-rights{display:grid;gap:8px;margin-top:12px}.premium-rights a{font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.legal-noscript{padding:14px 0;line-height:1.75}.legal-noscript a{color:inherit;text-decoration:underline}@media(max-width:600px){.legal-actions .button{width:100%}.doc-language{margin-left:0}}

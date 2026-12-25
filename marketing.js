@@ -48,7 +48,10 @@
       button.setAttribute("aria-pressed", String(active));
     });
 
-    try { localStorage.setItem("oneclick-language", selected); } catch { /* private browsing */ }
+    document.querySelectorAll("[data-en-href][data-de-href]").forEach((element) => { element.href = element.getAttribute(`data-${selected}-href`); });
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", selected);
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   };
 
   document.querySelectorAll("[data-language]").forEach((button) => {
@@ -57,12 +60,11 @@
     });
   });
 
-  let savedLanguage;
-  try { savedLanguage = localStorage.getItem("oneclick-language"); } catch { /* privacy settings */ }
+  const selectedLanguage = new URL(window.location.href).searchParams.get("lang");
   const browserLanguage = navigator.language?.toLowerCase().startsWith("de")
     ? "de"
     : "en";
-  setLanguage(savedLanguage || browserLanguage);
+  setLanguage(["en", "de"].includes(selectedLanguage) ? selectedLanguage : browserLanguage);
 
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav-links");
